@@ -1,189 +1,293 @@
-﻿# SWYNEX – Document Timing and Results
+﻿<div align="center">
 
-## Project Overview
+# Digital Controller
+### Timing Documentation & Functional Verification
 
-This project was developed as part of my VLSI internship at SWYNEX Technologies. It focuses on documenting the functional simulation, timing assumptions, waveform behavior, and validation results of a combinational digital controller using Verilog.
+**SWYNEX Technologies | VLSI Internship | Task 04**
 
-## Design Description
+![Verilog](https://img.shields.io/badge/HDL-Verilog-6C3BA5?style=for-the-badge)
+![Icarus Verilog](https://img.shields.io/badge/Simulator-Icarus_Verilog-465775?style=for-the-badge)
+![EPWave](https://img.shields.io/badge/Waveform-EPWave-8A2BE2?style=for-the-badge)
+![Status](https://img.shields.io/badge/Simulation-Passed-2E8B57?style=for-the-badge)
 
-The digital controller generates an output based on reset, enable, and two binary input signals.
+Design • Simulation • Waveform Analysis • Validation • Documentation
 
-### Logic Equation
+</div>
+
+---
+
+## 01 | Project Overview
+
+This project documents the functional verification and timing behavior of a combinational digital controller using Verilog. It covers the complete workflow from digital logic implementation and testbench development to simulation, waveform analysis, input validation, and engineering documentation.
+
+The project was completed as part of the **SWYNEX Technologies VLSI Internship – Task 04**.
+
+## 02 | Simulation Highlights
+
+<div align="center">
+
+| Metric | Result |
+|:---:|:---:|
+| Functional Test Cases | **16** |
+| Passed | **16** |
+| Failed | **0** |
+| Functional Pass Rate | **100%** |
+| Additional Validation Checks | **3 Passed** |
+| Simulation Duration | **180 ns** |
+| Simulation Resolution | **1 ps** |
+
+</div>
+
+> All functional test cases matched their expected outputs. Normal input, missing input, and constraint violation checks also passed.
+
+## 03 | Digital Controller Architecture
+
+### Design Specifications
+
+| Parameter | Specification |
+|---|---|
+| Design Type | Combinational Logic |
+| Reset | Active High |
+| Enable | Active High |
+| Input Width | 1 bit per signal |
+| Output Width | 1 bit |
+| Clock | Not Required |
+| Settling Interval | 10 ns |
+
+### Signal Description
+
+| Signal | Direction | Width | Function |
+|---|---|---:|---|
+| `reset` | Input | 1 bit | Forces output to logic 0 |
+| `enable` | Input | 1 bit | Enables logical operation |
+| `input_a` | Input | 1 bit | First logical input |
+| `input_b` | Input | 1 bit | Second logical input |
+| `output_y` | Output | 1 bit | Controller output |
+
+### Boolean Expression
+
+\[
+Y = \overline{Reset} \cdot Enable \cdot A \cdot B
+\]
+
+### Verilog Implementation
 
 ```verilog
 assign output_y = reset ? 1'b0 :
                   enable ? (input_a & input_b) : 1'b0;
 ```
 
-### Signal Description
+The controller produces a logic HIGH only when reset is inactive, enable is active, and both data inputs are HIGH.
 
-| Signal | Direction | Description |
-|---|---|---|
-| reset | Input | Active-high reset |
-| enable | Input | Active-high enable |
-| input_a | Input | First binary input |
-| input_b | Input | Second binary input |
-| output_y | Output | Controller output |
+## 04 | Technology Stack
 
-## Timing Assumptions
+<div align="center">
 
-- The design is purely combinational.
-- No clock signal is required.
-- Simulation timescale: 1 ns / 1 ps.
-- Testbench settling interval: 10 ns.
-- Total simulation duration: 180 ns.
-- The settling interval is a testbench assumption and does not represent measured hardware propagation delay.
+| Technology | Purpose |
+|:---:|---|
+| Verilog HDL | Digital logic design |
+| Icarus Verilog | Compilation and simulation |
+| EDA Playground | Online simulation environment |
+| EPWave | Waveform visualization |
+| GTKWave | Local waveform analysis |
+| CSV | Structured result documentation |
+| Markdown | Engineering documentation |
 
-## Simulation Environment
+</div>
 
-| Component | Tool |
+## 05 | Timing Assumptions
+
+| Timing Parameter | Value |
 |---|---|
-| Hardware Description Language | Verilog |
-| Simulator | Icarus Verilog |
-| Online Platform | EDA Playground |
-| Waveform Viewer | EPWave |
-| Waveform Format | VCD |
+| Simulation Time Unit | 1 ns |
+| Simulation Precision | 1 ps |
+| Test Input Evaluation Interval | 10 ns |
+| Functional Test Completion | 160 ns |
+| Final Validation Completion | 180 ns |
 
-## Project Structure
+**Important:** The 10 ns settling interval is a testbench assumption used to evaluate stable outputs. It is not a measured propagation delay or a physical timing constraint.
+
+## 06 | Verification and Validation
+
+### Functional Verification
+
+The controller was evaluated against all 16 combinations of its four binary inputs.
+
+| Test ID | Reset | Enable | A | B | Expected | Observed | Status |
+|---|---:|---:|---:|---:|---:|---:|:---:|
+| T01 | 0 | 0 | 0 | 0 | 0 | 0 | PASS |
+| T02 | 0 | 0 | 0 | 1 | 0 | 0 | PASS |
+| T03 | 0 | 0 | 1 | 0 | 0 | 0 | PASS |
+| T04 | 0 | 0 | 1 | 1 | 0 | 0 | PASS |
+| T05 | 0 | 1 | 0 | 0 | 0 | 0 | PASS |
+| T06 | 0 | 1 | 0 | 1 | 0 | 0 | PASS |
+| T07 | 0 | 1 | 1 | 0 | 0 | 0 | PASS |
+| T08 | 0 | 1 | 1 | 1 | 1 | 1 | PASS |
+| T09 | 1 | 0 | 0 | 0 | 0 | 0 | PASS |
+| T10 | 1 | 0 | 0 | 1 | 0 | 0 | PASS |
+| T11 | 1 | 0 | 1 | 0 | 0 | 0 | PASS |
+| T12 | 1 | 0 | 1 | 1 | 0 | 0 | PASS |
+| T13 | 1 | 1 | 0 | 0 | 0 | 0 | PASS |
+| T14 | 1 | 1 | 0 | 1 | 0 | 0 | PASS |
+| T15 | 1 | 1 | 1 | 0 | 0 | 0 | PASS |
+| T16 | 1 | 1 | 1 | 1 | 0 | 0 | PASS |
+
+### Additional Validation
+
+| Validation Case | Expected Behavior | Observed Behavior | Result |
+|---|---|---|:---:|
+| Normal Input | Logic 1 | Logic 1 | PASS |
+| Missing Input | Unknown (X) | Unknown (X) | PASS |
+| Constraint Violation | Invalid input rejected | Invalid input rejected | PASS |
+
+The constraint violation test uses a synthetic integer value outside the permitted binary range and validates it before conversion to a one-bit signal.
+
+## 07 | Simulation Evidence
+
+### Functional Simulation Console
+
+Confirms successful execution of all 16 functional test cases.
+
+![Functional Simulation](evidence/simulation_console.png)
+
+### Digital Controller Waveform
+
+Illustrates signal transitions and output behavior throughout the simulation.
+
+![Timing Waveform](evidence/waveform.png)
+
+### Additional Validation Results
+
+Demonstrates normal input behavior, missing input handling, and constraint violation validation.
+
+![Validation Results](evidence/validation_results.png)
+
+## 08 | Project Workflow
+
+```text
+Original Practice Dataset
+          │
+          ▼
+Digital Controller Design
+          │
+          ▼
+Verilog Testbench Development
+          │
+          ▼
+Icarus Verilog Simulation
+          │
+          ▼
+Console Output + VCD Waveform
+          │
+          ▼
+Functional Verification
+          │
+          ▼
+Input Validation
+          │
+          ▼
+Engineering Documentation
+```
+
+The original practice dataset is preserved separately from simulation outputs and validation records.
+
+## 09 | Repository Structure
 
 ```text
 SWYNEX-Document-timing-and-results/
+│
 ├── src/
 │   └── digital_controller.v
+│
 ├── testbench/
 │   └── digital_controller_tb.v
+│
 ├── data/
 │   ├── practice-data.csv
 │   ├── data-dictionary.csv
 │   └── validation-template.csv
+│
 ├── results/
 │   ├── simulation_results.csv
 │   ├── validation_results.csv
 │   └── simulation_log.txt
+│
 ├── evidence/
 │   ├── simulation_console.png
 │   ├── waveform.png
 │   └── validation_results.png
+│
 ├── reports/
 │   └── simulation_report.md
+│
 ├── .gitignore
 └── README.md
 ```
 
-## Functional Simulation Results
+## 10 | Reproducing the Simulation
 
-| Metric | Result |
-|---|---:|
-| Total test cases | 16 |
-| Passed | 16 |
-| Failed | 0 |
-| Functional pass rate | 100% |
-| Simulation duration | 180 ns |
-
-All 16 binary input combinations were evaluated successfully. The output matched the expected result in every functional test case.
-
-## Additional Validation
-
-| Validation Case | Expected | Observed | Status |
-|---|---|---|---|
-| Normal input | 1 | 1 | PASS |
-| Missing input | X | X | PASS |
-| Constraint violation | Invalid input rejected | Invalid input rejected | PASS |
-
-The constraint violation was tested using an integer input validation function before converting the value into a one-bit Verilog signal.
-
-## Simulation Evidence
-
-### 1. Functional Simulation Console
-
-![Simulation Console](evidence/simulation_console.png)
-
-### 2. Timing Waveform
-
-![Timing Waveform](evidence/waveform.png)
-
-### 3. Additional Validation Results
-
-![Validation Results](evidence/validation_results.png)
-
-## Reproducing the Simulation
-
-### Method 1: EDA Playground
+### Option A — EDA Playground
 
 1. Open [EDA Playground](https://www.edaplayground.com/).
-2. Select Icarus Verilog as the simulator.
-3. Copy the source code from `src/digital_controller.v` into the design editor.
-4. Copy the testbench from `testbench/digital_controller_tb.v` into the testbench editor.
-5. Enable the waveform viewer.
+2. Select Icarus Verilog.
+3. Paste the design source into the design editor.
+4. Paste the testbench into the testbench editor.
+5. Enable EPWave waveform viewing.
 6. Run the simulation.
-7. Inspect the console output and EPWave waveform.
 
-### Method 2: Local Icarus Verilog
+### Option B — Local Simulation
 
-Install Icarus Verilog and run the following commands from the project root directory:
+Run the following commands from the project root directory:
 
 ```bash
 iverilog -g2012 -o simulation.vvp src/digital_controller.v testbench/digital_controller_tb.v
 vvp simulation.vvp
+gtkwave waveform.vcd
 ```
 
-Open the generated `waveform.vcd` file using GTKWave to inspect the signal transitions.
+**Prerequisites:** Icarus Verilog and GTKWave installed locally.
 
-## Input-to-Output Workflow
+## 11 | Engineering Documentation
 
-```text
-Original Practice Dataset
-          ↓
-Digital Controller Design
-          ↓
-Verilog Testbench
-          ↓
-Icarus Verilog Simulation
-          ↓
-Console Output and VCD Waveform
-          ↓
-Validation Results
-          ↓
-Timing and Simulation Documentation
-```
+| Document | Description |
+|---|---|
+| [Simulation Report](reports/simulation_report.md) | Timing assumptions and simulation analysis |
+| [Functional Results](results/simulation_results.csv) | All 16 functional test observations |
+| [Validation Results](results/validation_results.csv) | Additional validation records |
+| [Simulation Log](results/simulation_log.txt) | Recorded simulator output |
+| [Practice Dataset](data/practice-data.csv) | Original input dataset |
 
-The original practice dataset is preserved in the `data` directory. Simulation observations and validation results are documented separately in the `results` directory.
+## 12 | Limitations
 
-## Detailed Documentation
+- Functional simulation only; no physical timing signoff.
+- No gate-level simulation or static timing analysis.
+- No measured hardware propagation delays.
+- No setup or hold time analysis.
+- Constraint validation is performed at the testbench level.
+- Additional synthetic inputs are separate from the original practice dataset.
 
-For complete timing assumptions, validation observations, and limitations, refer to:
+## 13 | Key Engineering Outcomes
 
-- [Simulation Report](reports/simulation_report.md)
-- [Functional Results](results/simulation_results.csv)
-- [Validation Results](results/validation_results.csv)
-- [Simulation Log](results/simulation_log.txt)
-
-## Limitations
-
-- This project demonstrates functional simulation rather than physical timing signoff.
-- No gate-level timing analysis was performed.
-- Hardware propagation delays were not measured.
-- Setup and hold time analysis was not applicable because the design is purely combinational.
-- Input constraint validation was performed in the testbench rather than through a physical hardware interface.
-
-## Key Learning Outcomes
-
-- Combinational digital logic design.
-- Verilog testbench development.
-- Functional simulation and verification.
-- Waveform interpretation using EPWave.
-- Simulation timing assumptions.
-- Input constraint validation.
-- Engineering documentation and result reporting.
-
-## Author
-
-**Sairathnam J**
-
-VLSI Internship Trainee – SWYNEX Technologies
-
-GitHub: [saisingh7781](https://github.com/saisingh7781)
+- Designed and verified combinational digital logic.
+- Developed a structured Verilog testbench.
+- Validated complete binary input coverage.
+- Interpreted digital timing waveforms.
+- Documented timing assumptions and simulation limitations.
+- Recorded reproducible functional verification results.
 
 ---
 
-*This project is intended for educational and functional simulation purposes.*
+<div align="center">
+
+### Developed by Sairathnam J
+
+**VLSI Internship Trainee | SWYNEX Technologies**
+
+[![GitHub](https://img.shields.io/badge/GitHub-saisingh7781-181717?style=for-the-badge&logo=github)](https://github.com/saisingh7781)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Sairathnam_J-0077B5?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/sairathnam-j-101202372/)
+
+**Design. Verify. Document.**
+
+*Educational and functional simulation project.*
+
+</div>
